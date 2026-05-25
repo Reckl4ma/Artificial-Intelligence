@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LanguageModel</title>
+
+    <link rel="stylesheet" href="/static/website.css">
+</head>
+
+<body>
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">BPE Transformer Decoder-only</p>
+                <h1>Визуализация работы языковой модели</h1>
+            </div>
+        </header>
+
+        <section class="canvas" id="canvas">
+            <div class="zoom-hint">
+                Колёсико мыши — приблизить / отдалить · Зажми ЛКМ — переместить схему
+            </div>
+
+            <div id="startHint" class="start-hint">
+            </div>
+
+            <div class="visual-viewport">
+                <div id="visualArea" class="visual-area"></div>
+            </div>
+        </section>
+
+        <aside class="input-panel" id="inputPanel">
+            <div class="input-panel-header">
+                <h2>Ввод запроса</h2>
+                <button id="collapseInputBtn" class="collapse-btn" type="button">▼</button>
+            </div>
+
+            <div class="input-panel-body">
+                <textarea id="input" placeholder="Введите запрос..."></textarea>
+
+                <div class="control-group">
+                    <div class="control-head">
+                        <label for="tokenRange">Токены</label>
+                        <output id="tokenValue">20</output>
+                    </div>
+
+                    <input id="tokenRange" type="range" min="1" max="30" value="20">
+                </div>
+
+                <div class="control-group">
+                    <div class="control-head">
+                        <label for="temperatureRange">Температура</label>
+                        <output id="temperatureValue">1.0</output>
+                    </div>
+
+                    <input id="temperatureRange" type="range" min="0.1" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="control-group">
+                    <div class="control-head">
+                        <label for="strategySelect">Стратегия генерации</label>
+                    </div>
+
+                    <select id="strategySelect">
+                        <option value="sampling">Выборка</option>
+                        <option value="greedy">Жадный поиск</option>
+                    </select>
+                </div>
+
+                <button id="sendBtn" type="button">Запустить</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="/static/website.js" defer></script>
+</body>
+</html>
